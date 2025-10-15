@@ -1,6 +1,6 @@
-# [Nock Bug 2860](https://github.com/nock/nock/issues/2860)
+# [Nock Bug 2919](https://github.com/nock/nock/issues/2919)
 
-Reproduce nock@^14.0.10 bug #2860.
+Reproduce nock@^14.0.10 bug #2919.
 
 ## Prerequisites
 
