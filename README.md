@@ -2,6 +2,10 @@
 
 Reproduce nock@^14.0.10 bug #2860.
 
+## Prerequisites
+
+Run `npm install`.
+
 ## Test Native Node.js APIs without Nock
 
 Test that requests time out successfully using the native APIs without Nock. There is a test for `http.request` with the timeout option and another for `ClientRequest.setTimeout`.
