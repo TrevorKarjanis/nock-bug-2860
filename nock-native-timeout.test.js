@@ -16,17 +16,14 @@ async function main() {
     let listener;
 
     try {
-        const delay = 1000;
-        const url = 'http://localhost:81';
-        nock(url).get('/').delay(delay).reply(200);
-
         let failures = 0;
-        let success = await request(url, delay, true);
+        let success = await request(200, true);
         if (!success) failures += 1;
 
-        
-        nock(url).get('/').delay(delay).reply(200);
-        success = await request(url, delay, false);
+        success = await request(200, false);
+        if (!success) failures += 1;
+
+        success = await request(204, false);
         if (!success) failures += 1;
 
         if (failures) console.log(`\n${failures} tests failed`);
@@ -36,7 +33,11 @@ async function main() {
     }
 }
 
-async function request(url, delay, option = true) {
+async function request(status, option = true) {
+    const delay = 1000;
+    const url = 'http://localhost:81';
+    nock(url).get('/').delay(delay).reply(status);
+
     return new Promise(resolve => {
         const ms = delay / 2;
         const timeout = option ? ms : undefined;
@@ -45,7 +46,7 @@ async function request(url, delay, option = true) {
             console.log('Request failed to timeout');
         });
 
-        if (timeout) {
+        if (option) {
             console.log('Testing timeout set with http.request option');
         } else {
             console.log('\nTesting timeout with ClientRequest.setTimeout');
@@ -60,7 +61,7 @@ async function request(url, delay, option = true) {
             request.destroy(new Error('Request timed out successfully'));
         });
 
-        console.log(`Sending request to ${url}`);
+        console.log(`Sending request to ${url} and replying ${status}`);
         request.end();
     });
 }
