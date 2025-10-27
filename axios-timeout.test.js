@@ -6,7 +6,7 @@
  * Run `node axios-timeout.test.js` in the Terminal.
  */
 
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 import nock from 'nock';
 
 // The following is not necessary but left for convenience.
@@ -15,6 +15,7 @@ import nock from 'nock';
 const axiosInstance = axios.create({ baseURL: 'http://test' });
 
 async function main() {
+  try {
     nock('http://test')
       .get('/')
       .delay(1000)
@@ -22,12 +23,29 @@ async function main() {
 
     const response = await axiosInstance.request({
       url: '/',
-      timeout: 500,
       method: 'GET',
-      maxRedirects: 0
+      maxRedirects: 0,
+      timeout: 500,
+      transitional: { clarifyTimeoutError: true }
     });
 
-    console.log(`${response.status}`)
+    console.log(`Response received with status code ${response.stratus}`);
+    fail();
+  } catch(e) {
+    if (e.code === AxiosError.ETIMEDOUT) {
+      console.log('Request timed out successfully');
+      console.log('\nAll tests passed');
+      return;
+    }
+
+    fail(e);
+  }
 }
 
 main();
+
+function fail(e = null) {
+  console.log('Request failed to timeout');
+  console.log(`\n1 test failed`);
+  if (e) throw e;
+}
