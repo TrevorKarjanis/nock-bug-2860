@@ -23,6 +23,9 @@ async function main() {
         success = await request(200, false);
         if (!success) failures += 1;
 
+        success = await request(205, false);
+        if (!success) failures += 1;
+
         success = await request(204, false);
         if (!success) failures += 1;
 
